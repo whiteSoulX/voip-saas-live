@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enterprise IVR &amp; Call Center Platform — free &amp; open source</title>
+<meta name="description" content="A complete multi-tenant cloud IVR and call center: IVR builder, ACD queues, browser softphone, wallboard, recordings, reports, REST API and CRM webhooks — built only on free and open-source software.">
+<meta name="theme-color" content="#070d19">
+<meta property="og:title" content="Enterprise IVR & Call Center Platform">
+<meta property="og:description" content="Multi-tenant IVR + ACD call center in your browser. Free &amp; open-source stack, one-command demo, free-tier deploy.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/softphone.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235b8cff'/%3E%3Cpath d='M20 18c2-2 5-1 6 1l3 6c1 2 0 4-2 5l-2 2c3 5 6 8 11 11l2-2c1-2 3-3 5-2l6 3c2 1 3 4 1 6l-3 3c-2 2-5 3-8 2C27 48 16 37 14 25c-1-3 0-6 2-8z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#070d19; --bg2:#0b1324; --panel:#0f1a2f; --panel2:#0c1629; --line:#1c2b47;
+    --text:#e8eefb; --muted:#93a4c0; --accent:#5b8cff; --accent2:#7c5cff;
+    --green:#2dd4a7; --amber:#fbbf24; --radius:16px;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+  .grad{background:linear-gradient(100deg,#8fb0ff 0%,#b79cff 55%,#5eead4 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(7,13,25,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(28,43,71,.7)}
+  .nav{display:flex;align-items:center;gap:28px;height:66px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+  .brand svg{width:32px;height:32px;flex:none}
+  .nav-links{display:flex;gap:24px;margin-left:auto;font-size:14.5px;color:var(--muted)}
+  .nav-links a:hover{color:var(--text)}
+  .nav .btn{padding:9px 16px;font-size:14px}
+  @media(max-width:860px){.nav-links{display:none}.nav .btn{margin-left:auto}}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:11px;font-weight:600;font-size:15px;border:1px solid transparent;transition:transform .15s ease,box-shadow .15s ease,background .15s ease;cursor:pointer}
+  .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 8px 28px rgba(91,140,255,.35)}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 12px 34px rgba(91,140,255,.45)}
+  .btn-ghost{background:rgba(255,255,255,.03);border-color:var(--line);color:var(--text)}
+  .btn-ghost:hover{background:rgba(255,255,255,.07)}
+
+  /* hero */
+  .hero{position:relative;padding:78px 0 60px;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:-30% -10% auto;height:560px;background:radial-gradient(600px 300px at 22% 40%,rgba(91,140,255,.22),transparent 70%),radial-gradient(520px 280px at 78% 30%,rgba(124,92,255,.18),transparent 70%);pointer-events:none}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+  .pill{font-size:12.5px;font-weight:600;letter-spacing:.02em;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#c7d4ec}
+  .pill.green{border-color:rgba(45,212,167,.35);color:#7ff0d0;background:rgba(45,212,167,.08)}
+  h1{font-size:clamp(32px,4.1vw,48px);line-height:1.09;letter-spacing:-.03em;margin:0 0 18px;font-weight:800}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 28px;max-width:560px}
+  .lead strong{color:#cfdbf2;font-weight:600}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+  .stackline{display:flex;flex-wrap:wrap;gap:8px 18px;color:#7f91ae;font-size:13.5px}
+  .stackline span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px rgba(45,212,167,.8)}
+
+  /* browser frame */
+  .frame{background:linear-gradient(180deg,#101c33,#0a1325);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.02) inset;overflow:hidden;transform:perspective(1600px) rotateY(-4deg) rotateX(1.5deg)}
+  .frame-bar{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+  .frame-bar i{width:11px;height:11px;border-radius:50%;display:block}
+  .frame-bar i:nth-child(1){background:#ff5f57}.frame-bar i:nth-child(2){background:#febc2e}.frame-bar i:nth-child(3){background:#28c840}
+  .frame-bar .url{margin-left:10px;flex:1;font:12px var(--mono);color:#8ea3c6;background:#0a1426;border:1px solid var(--line);border-radius:8px;padding:4px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .frame img{width:100%}
+  @media(max-width:960px){.hero .wrap{grid-template-columns:1fr;gap:36px}.frame{transform:none}}
+
+  /* stats */
+  .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
+  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+  .stat{padding:26px 18px;text-align:center;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat b{display:block;font-size:26px;letter-spacing:-.02em;line-height:1.2}
+  .stat span{font-size:13.5px;color:var(--muted)}
+  @media(max-width:760px){.stats .wrap{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+  /* sections */
+  section{padding:78px 0}
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8fb0ff;margin:0 0 10px}
+  h2{font-size:clamp(26px,3.2vw,38px);letter-spacing:-.025em;line-height:1.15;margin:0 0 12px;font-weight:800}
+  .sub{color:var(--muted);font-size:17px;max-width:680px;margin:0 0 38px}
+
+  /* features */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 20px;transition:border-color .15s ease,transform .15s ease}
+  .card:hover{border-color:#2c4270;transform:translateY(-2px)}
+  .ico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:19px;margin-bottom:14px;background:rgba(91,140,255,.13);border:1px solid rgba(91,140,255,.25)}
+  .card h3{margin:0 0 6px;font-size:16.5px;letter-spacing:-.01em}
+  .card p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55}
+  @media(max-width:920px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.grid{grid-template-columns:1fr}}
+
+  /* gallery */
+  .shots{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  figure{margin:0;background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  figure img{width:100%;aspect-ratio:1362/896;object-fit:cover;object-position:top}
+  figcaption{padding:12px 16px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);display:flex;gap:8px;align-items:center}
+  figcaption b{color:#cfdbf2;font-weight:600}
+  @media(max-width:760px){.shots{grid-template-columns:1fr}}
+
+  /* quickstart */
+  .dark{background:linear-gradient(180deg,var(--bg2),var(--bg))}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+  @media(max-width:900px){.two{grid-template-columns:1fr}}
+  .term{background:#060b16;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .term-head{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02);font:12px var(--mono);color:#8ea3c6}
+  .term-head i{width:10px;height:10px;border-radius:50%;display:block}
+  .term-head i:nth-child(1){background:#ff5f57}.term-head i:nth-child(2){background:#febc2e}.term-head i:nth-child(3){background:#28c840}
+  .term-head .t{margin-left:6px}
+  .copy{margin-left:auto;font:600 12px var(--sans);color:#b9c9e6;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:7px;padding:4px 10px;cursor:pointer}
+  .copy:hover{background:rgba(255,255,255,.1)}
+  pre{margin:0;padding:18px 20px;overflow-x:auto;font:13.5px/1.7 var(--mono);color:#d5e0f5}
+  pre .c{color:#6e819f}
+  pre .g{color:#6ee7b7}
+  pre .b{color:#93b4ff}
+  .note{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:13px 15px;border-radius:12px;background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.25);color:#f3d27a;font-size:13.5px}
+  .note.blue{background:rgba(91,140,255,.08);border-color:rgba(91,140,255,.28);color:#bcd0ff}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+  th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8ea3c6;font-weight:700}
+  td:first-child{font-family:var(--mono);font-size:13px;color:#cfe0ff}
+  .panel{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:var(--radius);padding:8px 8px 2px}
+  .panel h3{margin:14px 12px 6px;font-size:15px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
+  .step{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .step .n{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;margin-bottom:12px}
+  .step h3{margin:0 0 6px;font-size:16px}
+  .step p{margin:0;color:var(--muted);font-size:14px}
+  @media(max-width:800px){.steps{grid-template-columns:1fr}}
+
+  /* arch */
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:stretch}
+  .flow .box{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:14px;padding:18px}
+  .flow .box h4{margin:0 0 8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#8fb0ff}
+  .flow .box ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
+  .flow .box li{margin:3px 0}
+  @media(max-width:860px){.flow{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.flow{grid-template-columns:1fr}}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:36px 0 46px;color:var(--muted);font-size:13.5px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+  footer a:hover{color:var(--text)}
+  .foot-links{display:flex;gap:20px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lg)"/><path d="M20 18c2-2 5-1 6 1l3 6c1 2 0 4-2 5l-2 2c3 5 6 8 11 11l2-2c1-2 3-3 5-2l6 3c2 1 3 4 1 6l-3 3c-2 2-5 3-8 2C27 48 16 37 14 25c-1-3 0-6 2-8z" fill="#fff"/></svg>
+      <span>IVR&nbsp;&amp;&nbsp;Call&nbsp;Center</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#screens">Screenshots</a>
+      <a href="#quickstart">Quick start</a>
+      <a href="#deploy">Go live free</a>
+      <a href="#stack">Architecture</a>
+    </nav>
+    <a class="btn btn-primary" href="#quickstart">Try it free</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="pills">
+          <span class="pill green">● 100% free &amp; open-source stack</span>
+          <span class="pill">Asterisk 22 LTS</span>
+          <span class="pill">FastAPI</span>
+          <span class="pill">React 19</span>
+          <span class="pill">PostgreSQL RLS</span>
+        </div>
+        <h1>Your own <span class="grad">cloud IVR &amp; call center</span> — without per-seat licences.</h1>
+        <p class="lead">Multi-tenant IVR builder, skill-based ACD queues, <strong>browser softphones</strong>, live wallboard, recordings, reports, a public REST API and CRM webhooks. One command to run locally. <strong>Zero euros</strong> to put it live.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#quickstart">🚀 Run it in 2 minutes</a>
+          <a class="btn btn-ghost" href="#deploy">🌍 Go live for free</a>
+          <a class="btn btn-ghost" href="#screens">📸 See it in action</a>
+        </div>
+        <div class="stackline">
+          <span><i class="dot"></i>One-command demo</span>
+          <span><i class="dot"></i>WebRTC audio — no hardware phones</span>
+          <span><i class="dot"></i>Provider-agnostic SIP trunks</span>
+          <span><i class="dot"></i>No vendor lock-in</span>
+        </div>
+      </div>
+      <div class="frame" aria-label="Browser softphone screenshot">
+        <div class="frame-bar"><i></i><i></i><i></i><span class="url">https://your-domain — Softphone · ext 1001</span></div>
+        <img src="assets/softphone.png" alt="Agent softphone in the browser answering a live call with hold, mute, DTMF and transfer controls" width="1362" height="896">
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="wrap">
+      <div class="stat"><b class="grad">1 command</b><span>make demo — full stack in one container</span></div>
+      <div class="stat"><b class="grad">€0 / month</b><span>runs on Oracle Cloud Always Free</span></div>
+      <div class="stat"><b class="grad">4 roles</b><span>operator · tenant admin · supervisor · agent</span></div>
+      <div class="stat"><b class="grad">100% OSS</b><span>Asterisk · PostgreSQL · Python · React</span></div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="wrap">
+      <p class="eyebrow">Everything included</p>
+      <h2>An enterprise contact center, built from free software.</h2>
+      <p class="sub">Replace 3CX, paid wallboards, reporting add-ons and per-seat licences with one platform you own — from the dialplan to the CRM webhook.</p>
+      <div class="grid">
+        <div class="card"><div class="ico">🧩</div><h3>True multi-tenancy</h3><p>Many client organisations on one platform, isolated in the API, PostgreSQL row-level security, per-tenant Asterisk contexts and spy groups, and storage paths.</p></div>
+        <div class="card"><div class="ico">☎️</div><h3>Visual IVR builder</h3><p>Edit greeting prompts and up to 3 DTMF options, business hours per time zone, uploaded or generated prompts — validated, versioned and rollback-able.</p></div>
+        <div class="card"><div class="ico">📲</div><h3>SMS reference numbers</h3><p>Caller presses a key → a 13-digit Luhn-checked reference is read back and sent by SMS through a transactional outbox with retries.</p></div>
+        <div class="card"><div class="ico">🎧</div><h3>ACD queues &amp; skills</h3><p>Round-robin and skill-based routing, wrap-up time, max-wait overflow, presence states and auto-answering simulated agents for demos.</p></div>
+        <div class="card"><div class="ico">💻</div><h3>Browser softphone</h3><p>JsSIP + WebRTC with TURN: answer, hold, mute, DTMF, blind &amp; consult transfer, caller-info pop-up. No desk phones, no installs.</p></div>
+        <div class="card"><div class="ico">👀</div><h3>Supervisor tools</h3><p>Live wallboard updated within 2 seconds, listen / whisper / barge, live call monitoring and recordings behind signed playback links.</p></div>
+        <div class="card"><div class="ico">🛠️</div><h3>Operator portal</h3><p>6-step onboarding wizard with email invites, per-tenant limits, suspend/resume, trunk health with alerts, audit log and config diff/rollback.</p></div>
+        <div class="card"><div class="ico">📊</div><h3>Reports &amp; analytics</h3><p>KPI dashboard with documented formulas, trends, period comparison, peak-hour heat-map and scheduled PDF/CSV reports by email.</p></div>
+        <div class="card"><div class="ico">🔌</div><h3>Public API + webhooks</h3><p>OpenAPI 3.1 REST API with scoped hashed keys, rate limits and idempotency; signed CRM webhooks with retries, delivery log and replay.</p></div>
+        <div class="card"><div class="ico">🧪</div><h3>Test Lab</h3><p>Browser caller simulator through simulated carriers A/B, fake SMS inbox, email inbox, CRM receiver, fault injection and load generator.</p></div>
+        <div class="card"><div class="ico">🏗️</div><h3>Infrastructure as code</h3><p>Terraform for Azure (network, VM, PostgreSQL, Key Vault, recordings share, monitoring) plus idempotent install scripts and a free-tier installer.</p></div>
+        <div class="card"><div class="ico">🔐</div><h3>Security by default</h3><p>Argon2id passwords, optional TOTP, HttpOnly/Secure cookies, CSRF protection, login rate limiting, masked PII and audit logging.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREENSHOTS -->
+  <section id="screens" class="dark">
+    <div class="wrap">
+      <p class="eyebrow">See it in action</p>
+      <h2>Every screen your team will use.</h2>
+      <p class="sub">Real screenshots from the automated browser UAT run across all four roles — calls placed through simulated carriers, answered in the browser and followed through every report.</p>
+      <div class="shots">
+        <figure><img loading="lazy" src="assets/ivr-editor.png" alt="IVR editor with menu options and version control"><figcaption><b>IVR editor</b> — validated changes, versions, diff &amp; rollback</figcaption></figure>
+        <figure><img loading="lazy" src="assets/wallboard.png" alt="Real-time call center wallboard"><figcaption><b>Wallboard</b> — calls waiting, longest wait, ASA, SLA and agents in real time</figcaption></figure>
+        <figure><img loading="lazy" src="assets/caller-simulator.png" alt="Test Lab caller simulator"><figcaption><b>Test Lab</b> — place an inbound call from the browser via carrier A or B</figcaption></figure>
+        <figure><img loading="lazy" src="assets/live-monitoring.png" alt="Supervisor live monitoring"><figcaption><b>Live monitoring</b> — listen, whisper or barge on your own agents only</figcaption></figure>
+        <figure><img loading="lazy" src="assets/reports.png" alt="Reports dashboard with KPIs"><figcaption><b>Reports</b> — call volume, AHT, ASA, abandonment, SLA and occupancy</figcaption></figure>
+        <figure><img loading="lazy" src="assets/analytics.png" alt="Analytics trends and heatmap"><figcaption><b>Analytics</b> — trends, comparisons and peak-hour heat-map</figcaption></figure>
+        <figure><img loading="lazy" src="assets/queues.png" alt="Queues, skills and overflow configuration"><figcaption><b>Queues</b> — strategies, skill levels, wrap-up and overflow</figcaption></figure>
+        <figure><img loading="lazy" src="assets/crm-webhooks.png" alt="CRM webhook receiver showing signed events"><figcaption><b>CRM webhooks</b> — signed events, signature check, latency and replay</figcaption></figure>
+        <figure><img loading="lazy" src="assets/api-reference.png" alt="Public API reference"><figcaption><b>API reference</b> — OpenAPI 3.1 documentation built in</figcaption></figure>
+        <figure><img loading="lazy" src="assets/fake-sms-inbox.png" alt="Fake SMS inbox with reference numbers"><figcaption><b>Fake SMS inbox</b> — see every reference number the IVR sent</figcaption></figure>
+        <figure><img loading="lazy" src="assets/recordings.png" alt="Call recordings list with playback"><figcaption><b>Recordings</b> — playback and download with signed, expiring links</figcaption></figure>
+        <figure><img loading="lazy" src="assets/call-timeline.png" alt="Call timeline from CEL"><figcaption><b>Call timeline</b> — arrival, menu choice, queue, answer, transfer, end</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK START -->
+  <section id="quickstart">
+    <div class="wrap">
+      <p class="eyebrow">Try it in 2 minutes</p>
+      <h2>One command. Everything runs on your machine.</h2>
+      <p class="sub">Needs Linux with Docker and <code>make</code> (Kali, Ubuntu, Debian…). It starts PostgreSQL, Asterisk with two simulated carriers, the API, workers, fake SMS gateway, Mailpit, coturn and the console — all seeded with two demo tenants.</p>
+      <div class="two">
+        <div>
+          <div class="term">
+            <div class="term-head"><i></i><i></i><i></i><span class="t">bash</span><button class="copy" data-copy="cmd1">Copy</button></div>
+<pre id="cmd1"><span class="c"># one-time prerequisites</span>
+sudo apt install -y docker.io make
+
+<span class="c"># clone and start the whole platform</span>
+git clone https://github.com/whiteSoulX/VoIP-SaaS.git
+cd VoIP-SaaS
+make demo          <span class="c"># first build ~5 min</span>
+make demo-logs     <span class="c"># wait for "demo is up", then Ctrl-C</span></pre>
+          </div>
+          <div class="note blue"><span>🌐</span><span>Open <b>http://localhost:8080/</b> — the landing page lists every login with copy buttons. Stop with <code>make demo-stop</code>. Burp uses 8080 too: <code>make demo DEMO_PORT=8081</code>.</span></div>
+          <div class="note" style="margin-top:12px"><span>🎙️</span><span>Use three browser profiles for the full call flow: <b>A</b> <code>operator</code> → Test Lab → Caller simulator (dial <code>15550101</code>, press 1), <b>B</b> <code>acme.agent1</code> → Softphone → Available → Answer, <b>C</b> <code>acme.super</code> → Wallboard &amp; Live monitoring.</span></div>
+        </div>
+        <div class="panel">
+          <h3>Demo logins <span style="color:var(--muted);font-weight:400">— password for all: <code>ChangeMe-Demo123!</code></span></h3>
+          <table>
+            <thead><tr><th>Role</th><th>Username</th><th>Ext.</th></tr></thead>
+            <tbody>
+              <tr><td>Platform operator</td><td>operator</td><td>—</td></tr>
+              <tr><td>Tenant admin · Acme</td><td>acme.admin</td><td>—</td></tr>
+              <tr><td>Tenant admin · Globex</td><td>globex.admin</td><td>—</td></tr>
+              <tr><td>Supervisor</td><td>acme.super / globex.super</td><td>1100</td></tr>
+              <tr><td>Agent</td><td>acme.agent1 / acme.agent2</td><td>1001 / 1002</td></tr>
+              <tr><td>Agent</td><td>globex.agent1 / globex.agent2</td><td>1001 / 1002</td></tr>
+            </tbody>
+          </table>
+          <p style="padding:4px 12px 12px;margin:0;color:var(--muted);font-size:13.5px">DIDs: <code>15550101</code> Acme (A) · <code>15550111</code> Acme (B) · <code>15550202</code> Globex (B) · <code>15550212</code> Globex (A) · <code>15550100</code> Phase 1 IVR. Calls, SMS and email are simulated — nothing leaves your machine.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPLOY -->
+  <section id="deploy" class="dark">
+    <div class="wrap">
+      <p class="eyebrow">Go live for free</p>
+      <h2>Put it on the internet for €0 / month.</h2>
+      <p class="sub">Browser audio needs real UDP and a persistent server, so free static/PaaS hosts can't run the softphone. Oracle Cloud's <b>Always Free</b> tier gives a permanent ARM VM with a public IP — enough to run the whole platform 24/7.</p>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Create the free VM</h3><p>Oracle Cloud Always Free → Ampere A1 (1–4 OCPU, 6–24 GB RAM), Ubuntu 24.04, public IPv4. Open TCP 80/443 and UDP 3478, 49160–49200, 10000–14999 in the Security List.</p></div>
+        <div class="step"><div class="n">2</div><h3>Run the installer</h3><p>One command installs Docker + Caddy, builds the platform, gets a Let's Encrypt certificate for <code>&lt;ip&gt;.sslip.io</code> (no DNS needed) or your own domain, and locks down the firewall.</p></div>
+        <div class="step"><div class="n">3</div><h3>Share the link</h3><p>Open <code>https://&lt;your-domain&gt;/</code> from any device, allow the microphone and place a test call. It restarts automatically after a reboot.</p></div>
+      </div>
+      <div class="term">
+        <div class="term-head"><i></i><i></i><i></i><span class="t">bash — on the fresh Ubuntu 24.04 VM</span><button class="copy" data-copy="cmd2">Copy</button></div>
+<pre id="cmd2"><span class="c"># private repo: authenticate git first (PAT, deploy key or `gh auth login`)</span>
+sudo git clone https://github.com/whiteSoulX/VoIP-SaaS.git /opt/voip-saas
+cd /opt/voip-saas/deploy/free-vm
+
+<span class="c"># live HTTPS at https://&lt;ip-with-dashes&gt;.sslip.io — no DNS account needed</span>
+sudo ./install.sh --email you@example.com
+
+<span class="c"># …or your own domain (A record → VM public IP)</span>
+sudo ./install.sh --domain demo.example.com --email you@example.com</pre>
+      </div>
+      <div class="note" style="margin-top:16px"><span>⚠️</span><span><b>Shared public demo:</b> everyone sees the same demo logins and Test Lab, with simulated carriers, fake SMS and Mailpit email only. Never open ports 8080, 8443, 5060, 8090 or 55432. For real client tenants use the production install with real SIP trunks and SMTP.</span></div>
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section id="stack">
+    <div class="wrap">
+      <p class="eyebrow">Architecture</p>
+      <h2>Modern, boring, open-source building blocks.</h2>
+      <p class="sub">No proprietary licence server, no hidden fees — every component is free and widely understood.</p>
+      <div class="flow">
+        <div class="box"><h4>Edge</h4><ul><li>Caddy — automatic HTTPS</li><li>coturn — TURN on 3478</li><li>WebRTC media over DTLS-SRTP</li></ul></div>
+        <div class="box"><h4>Application</h4><ul><li>FastAPI console API + SSE</li><li>Public REST API <code>/api/v1</code></li><li>Outbox workers: webhooks, reports, SMS, retention</li></ul></div>
+        <div class="box"><h4>PBX</h4><ul><li>Asterisk 22 LTS · PJSIP</li><li>Config-as-code dialplan</li><li>ACD queues · CDR &amp; CEL to PostgreSQL</li></ul></div>
+        <div class="box"><h4>Data</h4><ul><li>PostgreSQL with row-level security</li><li>Recording storage (local or Azure Files)</li><li>Key Vault / env secrets</li></ul></div>
+      </div>
+      <div class="two" style="margin-top:26px">
+        <div class="panel" style="padding:22px">
+          <h3 style="margin:0 0 10px;font-size:16px">🔌 Developer API in 10 seconds</h3>
+<pre style="padding:0;font-size:13px"><span class="c"># create a key in Developer → API keys (shown once)</span>
+curl -s "https://&lt;your-domain&gt;/api/v1/calls?limit=20&amp;outcome=answered" \
+  -H "Authorization: Bearer ivr_ab12cd34_…"
+
+curl -s -X POST "https://&lt;your-domain&gt;/api/v1/references" \
+  -H "Authorization: Bearer $KEY" \
+  -H "Idempotency-Key: 4d3c9f1e-8a5b-4c2d-9f60-0123456789ab" \
+  -H "Content-Type: application/json" \
+  -d '{"to": "+231770123456"}'</pre>
+        </div>
+        <div class="panel" style="padding:22px">
+          <h3 style="margin:0 0 10px;font-size:16px">🪝 Signed webhooks</h3>
+          <p style="margin:0 0 12px;color:var(--muted);font-size:14.5px">Tenants configure endpoints, events and signing secrets themselves. Every delivery is HMAC-SHA256 signed with a timestamp and retried with backoff — with a delivery log, dead-letter state and replay.</p>
+          <p style="margin:0;color:var(--muted);font-size:14.5px">Events: <code>call.incoming</code> (target &lt; 2 s from arrival) and <code>call.completed</code> with duration, outcome, agent, reference and a signed recording link. OpenAPI 3.1 spec, webhook verification samples in Python, Node and PHP.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="y">2026</span> Enterprise IVR &amp; Call Center Platform · built only on free &amp; open-source software.</div>
+    <div class="foot-links">
+      <a href="#features">Features</a>
+      <a href="#screens">Screenshots</a>
+      <a href="#quickstart">Quick start</a>
+      <a href="#deploy">Go live free</a>
+      <a href="https://github.com/whiteSoulX/VoIP-SaaS" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var el = document.getElementById(btn.getAttribute('data-copy'));
+      var text = el.innerText;
+      var done = function () { btn.textContent = 'Copied ✓'; setTimeout(function () { btn.textContent = 'Copy'; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallback(text, done); });
+      } else { fallback(text, done); }
+    });
+  });
+  function fallback(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+</script>
+</body>
+</html>
